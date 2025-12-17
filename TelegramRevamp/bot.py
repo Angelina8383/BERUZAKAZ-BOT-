@@ -364,15 +364,10 @@ async def delete_messages(chat_id: int, message_ids: list):
 async def smart_send(user_id: int, chat_id: int, text: str, reply_markup=None, parse_mode="HTML", delete_user_msg_id: int = None):
     """
     Умная отправка сообщения: редактирует предыдущее сообщение бота или отправляет новое.
-    Также удаляет сообщение пользователя если указан delete_user_msg_id.
+    Удаляет сообщение пользователя ПОСЛЕ обработки, а не раньше.
     """
-    if delete_user_msg_id:
-        try:
-            await bot.delete_message(chat_id, delete_user_msg_id)
-        except Exception as e:
-            logger.debug(f"Не удалось удалить сообщение пользователя {delete_user_msg_id}: {e}")
-    
     last_msg = await db.get_last_bot_message(user_id)
+    msg_id = None
     
     if last_msg and last_msg['chat_id'] == chat_id:
         try:
@@ -384,7 +379,7 @@ async def smart_send(user_id: int, chat_id: int, text: str, reply_markup=None, p
                 parse_mode=parse_mode
             )
             await db.save_last_bot_message(user_id, last_msg['last_bot_message_id'], chat_id)
-            return last_msg['last_bot_message_id']
+            msg_id = last_msg['last_bot_message_id']
         except Exception as e:
             logger.debug(f"Не удалось отредактировать сообщение: {e}")
             try:
@@ -392,14 +387,26 @@ async def smart_send(user_id: int, chat_id: int, text: str, reply_markup=None, p
             except:
                 pass
     
-    sent_msg = await bot.send_message(
-        chat_id=chat_id,
-        text=text,
-        reply_markup=reply_markup,
-        parse_mode=parse_mode
-    )
-    await db.save_last_bot_message(user_id, sent_msg.message_id, chat_id)
-    return sent_msg.message_id
+    # Если не удалось отредактировать или нет предыдущего сообщения - отправляем новое
+    if msg_id is None:
+        sent_msg = await bot.send_message(
+            chat_id=chat_id,
+            text=text,
+            reply_markup=reply_markup,
+            parse_mode=parse_mode
+        )
+        msg_id = sent_msg.message_id
+        await db.save_last_bot_message(user_id, msg_id, chat_id)
+    
+    # ТОЛЬКО ПОТОМ удаляем сообщение пользователя (если указано)
+    if delete_user_msg_id:
+        try:
+            await asyncio.sleep(0.1)  # Небольшая задержка для безопасности
+            await bot.delete_message(chat_id, delete_user_msg_id)
+        except Exception as e:
+            logger.debug(f"Не удалось удалить сообщение пользователя {delete_user_msg_id}: {e}")
+    
+    return msg_id
 
 async def smart_edit_or_send(callback: types.CallbackQuery, text: str, reply_markup=None, parse_mode="HTML"):
     """
@@ -423,17 +430,23 @@ async def smart_edit_or_send(callback: types.CallbackQuery, text: str, reply_mar
 
 async def delete_and_send(message: types.Message, text: str, reply_markup=None, parse_mode="HTML"):
     """
-    Удаляет сообщение пользователя и отправляет/редактирует ответ бота.
+    Отправляет/редактирует ответ бота и ПОТОМ удаляет сообщение пользователя.
+    Важно: сначала отправляем, потом удаляем, чтобы не потеряла обработка.
     """
     user_id = message.from_user.id
     chat_id = message.chat.id
     
+    # Сначала отправляем/редактируем ответ бота
+    msg_id = await smart_send(user_id, chat_id, text, reply_markup, parse_mode)
+    
+    # Только потом удаляем сообщение пользователя (с задержкой для безопасности)
     try:
+        await asyncio.sleep(0.2)  # Небольшая задержка перед удалением
         await message.delete()
     except Exception as e:
         logger.debug(f"Не удалось удалить сообщение пользователя: {e}")
     
-    return await smart_send(user_id, chat_id, text, reply_markup, parse_mode)
+    return msg_id
 
 async def get_customer_menu_with_counts(user_id: int):
     """Получает меню заказчика с количеством заказов"""

@@ -561,100 +561,6 @@
             box-shadow: 0 10px 24px rgba(255, 193, 90, 0.25);
         }
 
-        .order-footer {
-            margin-top: 22px;
-        }
-
-        .swipe-actions {
-            position: relative;
-            display: flex;
-            align-items: stretch;
-            border-radius: 18px;
-            overflow: hidden;
-            background: rgba(18, 22, 34, 0.78);
-            border: 1px solid rgba(147, 167, 255, 0.14);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-        }
-
-        .primary-btn {
-            position: relative;
-            width: 100%;
-            border: none;
-            padding: 16px 18px;
-            border-radius: 18px;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            color: var(--accent-contrast);
-            background: linear-gradient(125deg, var(--accent), var(--accent-strong));
-            box-shadow: 0 20px 38px rgba(255, 159, 60, 0.32);
-            transition: transform 0.2s ease, box-shadow 0.18s ease, filter 0.18s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            will-change: transform;
-            touch-action: pan-y;
-        }
-
-        .primary-btn.swipe-active {
-            transition: none;
-        }
-
-        .primary-btn:active {
-            transform: translateY(1px);
-            box-shadow: 0 12px 24px rgba(255, 159, 60, 0.26);
-            filter: brightness(1.02);
-        }
-
-        .primary-btn__label {
-            pointer-events: none;
-        }
-
-        .primary-btn__hint {
-            pointer-events: none;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.32);
-            color: rgba(27, 31, 43, 0.75);
-            transition: opacity 0.2s ease, transform 0.2s ease;
-        }
-
-        .swipe-actions.revealed .primary-btn__hint {
-            opacity: 0;
-            transform: translateX(-12px);
-        }
-
-        .complain-btn {
-            position: absolute;
-            top: 0;
-            right: 0;
-            height: 100%;
-            min-width: 150px;
-            border: none;
-            border-radius: 0;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            background: linear-gradient(135deg, rgba(255, 103, 128, 0.95), rgba(255, 140, 105, 0.9));
-            color: #2a0610;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            cursor: pointer;
-        }
-
-        .complain-btn span {
-            pointer-events: none;
-        }
-
         .state-placeholder {
             padding: 40px 18px;
             text-align: center;
@@ -1116,6 +1022,191 @@
                 font-size: 12px;
             }
         }
+
+        /* New Order Card Styles */
+        .order-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .order-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 12px 30px rgba(8, 12, 28, 0.3);
+        }
+
+        .order-card__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .order-id {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        .order-card__rating {
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255, 200, 100, 0.12);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .order-card__price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 12px 0;
+            background: linear-gradient(135deg, rgba(255, 193, 90, 0.08), rgba(255, 158, 82, 0.04));
+            padding: 12px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 158, 82, 0.15);
+        }
+
+        .price-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-strong);
+            line-height: 1;
+        }
+
+        .price-unit {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .order-card__location {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .order-card__location div:first-child {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .order-card__description {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .desc-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .desc-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            position: relative;
+            max-height: 85px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .desc-text[data-expanded="true"] {
+            max-height: none;
+        }
+
+        .order-field__fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 24px;
+            background: linear-gradient(to bottom, transparent, var(--card-bg));
+            pointer-events: none;
+        }
+
+        .desc-text[data-expanded="true"] .order-field__fade {
+            display: none;
+        }
+
+        .order-card__customer {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 8px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .order-card__time {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, var(--accent-strong), #ff8b27);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 18px rgba(255, 158, 82, 0.2);
+            text-transform: none;
+            letter-spacing: 0.2px;
+        }
+
+        .primary-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 10px rgba(255, 158, 82, 0.15);
+        }
+
+        .primary-btn:hover {
+            background: linear-gradient(135deg, #ff9030, #ff7a1f);
+        }
+
+        @media (max-width: 480px) {
+            .order-card {
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .order-card__price {
+                padding: 10px;
+            }
+
+            .price-amount {
+                font-size: 24px;
+            }
+
+            .order-card__location {
+                font-size: 13px;
+            }
+
+            .primary-btn {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1144,7 +1235,7 @@
                 </div>
                 <div class="metrics-grid">
                     <div class="metric-card">
-                        <div class="metric-label">Свободных смен</div>
+                        <div class="metric-label">Всего заявок</div>
                         <div class="metric-value" id="metricAvailable">—</div>
                     </div>
                     <div class="metric-card">
@@ -1262,147 +1353,39 @@
             activeSwipe = null;
         }
 
-        function attachSwipeHandlers(actions) {
-            const primaryBtn = actions.querySelector('.primary-btn');
-            const complaintBtn = actions.querySelector('.complain-btn');
-            if (!primaryBtn || !complaintBtn) {
+        function attachButtonHandlers(card) {
+            const button = card.querySelector('.primary-btn');
+            if (!button) {
                 return;
             }
-            primaryBtn.dataset.blockClick = primaryBtn.dataset.blockClick || '0';
 
-            const maxReveal = Math.min(Math.max(complaintBtn.getBoundingClientRect().width || 150, 120), 220);
-            let revealed = false;
-            let startX = 0;
-            let baseOffset = 0;
-            let currentOffset = 0;
-            let dragging = false;
-            let hasMoved = false;
-
-            const applyOffset = (offset) => {
-                currentOffset = offset;
-                primaryBtn.style.transform = `translateX(${offset}px)`;
-            };
-
-            const setReveal = (value) => {
-                revealed = value;
-                actions.classList.toggle('revealed', value);
-                const targetOffset = value ? -maxReveal : 0;
-                applyOffset(targetOffset);
-                baseOffset = targetOffset;
-
-                if (value) {
-                    if (activeSwipe && activeSwipe.el !== actions) {
-                        activeSwipe.close();
-                    }
-                    activeSwipe = {
-                        el: actions,
-                        close: () => {
-                            actions.classList.remove('revealed');
-                            applyOffset(0);
-                            baseOffset = 0;
-                            revealed = false;
-                            primaryBtn.classList.remove('swipe-active');
-                        }
-                    };
-                } else if (activeSwipe && activeSwipe.el === actions) {
-                    activeSwipe = null;
-                }
-            };
-
-            const finishSwipe = () => {
-                dragging = false;
-                primaryBtn.classList.remove('swipe-active');
-                const threshold = Math.min(maxReveal * 0.6, 110);
-                if (-currentOffset >= threshold) {
-                    setReveal(true);
-                } else {
-                    setReveal(false);
-                }
-                if (hasMoved) {
-                    primaryBtn.dataset.blockClick = '1';
-                    requestAnimationFrame(() => {
-                        primaryBtn.dataset.blockClick = '0';
-                    });
-                }
-            };
-
-            primaryBtn.addEventListener('pointerdown', (event) => {
-                if (event.pointerType === 'mouse' && event.button !== 0) {
-                    return;
-                }
-                dragging = true;
-                hasMoved = false;
-                startX = event.clientX;
-                baseOffset = revealed ? -maxReveal : 0;
-                primaryBtn.classList.add('swipe-active');
-                try {
-                    primaryBtn.setPointerCapture(event.pointerId);
-                } catch (err) {
-                    // ignore unsupported pointer capture
-                }
-                if (activeSwipe && activeSwipe.el !== actions) {
-                    activeSwipe.close();
-                }
-            });
-
-            primaryBtn.addEventListener('pointermove', (event) => {
-                if (!dragging) {
-                    return;
-                }
-                const delta = event.clientX - startX;
-                if (!hasMoved && Math.abs(delta) > 4) {
-                    hasMoved = true;
-                }
-                let offset = baseOffset + delta;
-                if (offset > 0) {
-                    offset = 0;
-                }
-                if (offset < -maxReveal) {
-                    offset = -maxReveal;
-                }
-                applyOffset(offset);
-            });
-
-            const pointerUpHandler = (event) => {
-                if (!dragging) {
-                    return;
-                }
-                try {
-                    primaryBtn.releasePointerCapture(event.pointerId);
-                } catch (err) {
-                    // ignore
-                }
-                finishSwipe();
-            };
-
-            primaryBtn.addEventListener('pointerup', pointerUpHandler);
-            primaryBtn.addEventListener('pointercancel', pointerUpHandler);
-
-            complaintBtn.addEventListener('click', (event) => {
+            button.addEventListener('click', (event) => {
                 event.preventDefault();
-                closeActiveSwipe();
-                openComplaint(actions.dataset.order);
-            });
-
-            primaryBtn.addEventListener('click', (event) => {
-                if (primaryBtn.dataset.blockClick === '1') {
-                    event.preventDefault();
-                    event.stopImmediatePropagation();
-                    return;
-                }
-                closeActiveSwipe();
-                openConfirm(actions.dataset.order);
+                openConfirm(button.dataset.order);
             });
         }
 
-        function initializeSwipeActions() {
-            const wrappers = ordersContainer.querySelectorAll('.swipe-actions');
-            wrappers.forEach(actions => {
-                if (actions.dataset.bound === 'true') {
+        function initializeOrderCards() {
+            const cards = ordersContainer.querySelectorAll('.order-card');
+            cards.forEach(card => {
+                if (card.dataset.bound === 'true') {
                     return;
                 }
-                actions.dataset.bound = 'true';
-                attachSwipeHandlers(actions);
+                card.dataset.bound = 'true';
+                attachButtonHandlers(card);
+                setupDescriptionToggle(card);
+            });
+        }
+
+        function setupDescriptionToggle(card) {
+            const descElement = card.querySelector('.desc-text');
+            if (!descElement) {
+                return;
+            }
+
+            descElement.addEventListener('click', () => {
+                const isExpanded = descElement.dataset.expanded === 'true';
+                descElement.dataset.expanded = !isExpanded;
             });
         }
 
@@ -1639,9 +1622,6 @@
             if (order.workers_count) {
                 extraDetails.push(`Нужно: ${order.workers_count} чел.`);
             }
-            if (order.phone_number) {
-                extraDetails.push(`Контакт: ${order.phone_number}`);
-            }
             if (extraDetails.length) {
                 blocks.push(extraDetails.join(' · '));
             }
@@ -1715,62 +1695,51 @@
                 const addressCombined = timeValue ? `${addressValue} <span class="order-field__time">| ${timeValue}</span>` : addressValue;
                 const chips = [];
 
-                if (order.phone_number) {
-                    chips.push(`<span class="chip">☎ ${order.phone_number}</span>`);
-                }
-
                 return `
                     <article class="order-card">
-                        <div class="order-card__head">
-                            <div>
-                                <span class="order-id">Заказ #${order.order_id || '—'}</span>
-                                <div class="hero-caption" style="margin-top:6px;">${created}</div>
-                            </div>
-                            <div class="order-price">
-                                <span class="price-amount">${price} ₽</span>
-                                <span class="price-hint">за смену</span>
+                        <!-- Заголовок с ID и рейтингом -->
+                        <div class="order-card__header">
+                            <span class="order-id">Заказ #${order.order_id || '—'}</span>
+                            <div class="order-card__rating">⭐ ${rating}</div>
+                        </div>
+
+                        <!-- Цена (большая) -->
+                        <div class="order-card__price">
+                            <span class="price-amount">${price}</span>
+                            <span class="price-unit">₽ за смену</span>
+                        </div>
+
+                        <!-- Адрес и время -->
+                        <div class="order-card__location">
+                            <div>📍 <strong>${addressValue}</strong></div>
+                            ${timeValue ? `<div style="margin-top:6px;">⏰ ${timeValue}</div>` : ''}
+                            ${whenNote ? `<div style="margin-top:4px; font-size:13px; color:var(--text-secondary);">${whenNote}</div>` : ''}
+                        </div>
+
+                        <!-- Описание -->
+                        <div class="order-card__description">
+                            <div class="desc-label">О заказе</div>
+                            <div class="desc-text order-field__value--collapsible" data-expanded="false">
+                                <div class="order-field__inner">${descriptionValue}</div>
+                                <div class="order-field__fade"></div>
                             </div>
                         </div>
-                        <div class="order-fields">
-                            <div class="order-field order-field--address">
-                                <div class="order-field__label">Адрес и время</div>
-                                <div class="order-field__value">
-                                    <span class="order-field__inline">${addressCombined}</span>
-                                    ${whenNote ? `<div class="order-field__note">${whenNote}</div>` : ''}
-                                </div>
-                            </div>
-                            <div class="order-field order-field--description">
-                                <div class="order-field__label">Описание</div>
-                                <div class="order-field__value order-field__value--collapsible" data-expanded="false">
-                                    <div class="order-field__inner">${descriptionValue}</div>
-                                    <div class="order-field__fade"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="order-stats">
-                            <div class="order-stats__item">
-                                <span class="order-stats__label">Заказчик</span>
-                                <span class="order-stats__value">
-                                    👤 ${customer}
-                                    <span class="order-stats__rating">⭐ ${rating}</span>
-                                </span>
-                            </div>
-                        </div>
-                        ${chips.length ? `<div class="chip-row">${chips.join('')}</div>` : ''}
-                        <div class="order-footer">
-                            <div class="swipe-actions" data-order="${order.order_id || ''}">
-                                <button class="complain-btn" type="button" data-order="${order.order_id || ''}"><span>⚠ Пожаловаться</span></button>
-                                <button class="primary-btn" type="button" data-order="${order.order_id || ''}">
-                                    <span class="primary-btn__label">Откликнуться</span>
-                                    <span class="primary-btn__hint">свайп ←</span>
-                                </button>
-                            </div>
-                        </div>
+
+                        <!-- Заказчик -->
+                        <div class="order-card__customer">👤 ${customer}</div>
+
+                        <!-- Время добавления -->
+                        <div class="order-card__time">${created}</div>
+
+                        <!-- Кнопка действия -->
+                        <button class="primary-btn" type="button" data-order="${order.order_id || ''}">
+                            ➕ Откликнуться
+                        </button>
                     </article>
                 `;
             }).join('');
 
-            initializeSwipeActions();
+            initializeOrderCards();
             initializeCollapsibleFields();
             refreshCollapsibleHeights();
         }

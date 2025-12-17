@@ -14,7 +14,13 @@ TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '8573231093:AAGzONKrZ_OVz_d
 ADMIN_CODE = "4577"
 
 # ==================== DATABASE SETTINGS ====================
-DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://postgres:4577@localhost:5432/postgres')
+# Use PostgreSQL Docker container (non-default port to avoid conflicts)
+# Format: postgresql://user:password@host:port/database
+_db_default = os.getenv('DATABASE_URL')
+if not _db_default:
+    # Use Docker container (postgres service) with non-default port to avoid conflicts
+    _db_default = 'postgresql://postgres:4577@localhost:5433/postgres'
+DATABASE_URL = _db_default
 
 # ==================== WEB APP SETTINGS ====================
 # Телеграм мини-приложение может жить на разных доменах (Replit, Codespaces, прод)
@@ -25,21 +31,21 @@ _codespace = os.getenv('CODESPACE_NAME')
 _codespace_domain = os.getenv('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN')
 
 def _normalize_host(host: str, secure: bool = True) -> str:
-	if host.startswith('http://') or host.startswith('https://'):
-		return host.rstrip('/')
-	scheme = 'https' if secure else 'http'
-	return f"{scheme}://{host}".rstrip('/')
+    if host.startswith('http://') or host.startswith('https://'):
+        return host.rstrip('/')
+    scheme = 'https' if secure else 'http'
+    return f"{scheme}://{host}".rstrip('/')
 
 if EXPLICIT_WEBAPP_URL:
-	WEBAPP_URL = _normalize_host(EXPLICIT_WEBAPP_URL)
+    WEBAPP_URL = _normalize_host(EXPLICIT_WEBAPP_URL)
 elif REPLIT_DEV_DOMAIN and REPLIT_DEV_DOMAIN not in {"localhost", "localhost:5000", "127.0.0.1", "127.0.0.1:5000"}:
-	WEBAPP_URL = _normalize_host(REPLIT_DEV_DOMAIN)
+    WEBAPP_URL = _normalize_host(REPLIT_DEV_DOMAIN)
 elif _codespace and _codespace_domain:
-	# GitHub Codespaces публикует порты по паттерну <name>-<port>.<domain>
-	WEBAPP_URL = _normalize_host(f"{_codespace}-{FLASK_PORT}.{_codespace_domain}")
+    # GitHub Codespaces публикует порты по паттерну <name>-<port>.<domain>
+    WEBAPP_URL = _normalize_host(f"{_codespace}-{FLASK_PORT}.{_codespace_domain}")
 else:
-	# Локальный режим – Telegram Mini App не откроется, но ссылка пригодится для браузера
-	WEBAPP_URL = _normalize_host(f"localhost:{FLASK_PORT}", secure=False)
+    # Локальный режим – Telegram Mini App не откроется, но ссылка пригодится для браузера
+    WEBAPP_URL = _normalize_host(f"localhost:{FLASK_PORT}", secure=False)
 
 # ==================== LOGGING SETTINGS ====================
 LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')

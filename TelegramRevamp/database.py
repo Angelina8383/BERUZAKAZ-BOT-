@@ -18,12 +18,24 @@ class Database:
         return self.pool is not None
 
     async def connect(self):
-        self.pool = await asyncpg.create_pool(
-            DATABASE_URL,
-            min_size=5,
-            max_size=20
-        )
-        await self.create_tables()
+        try:
+            self.pool = await asyncpg.create_pool(
+                DATABASE_URL,
+                min_size=5,
+                max_size=20,
+                timeout=10
+            )
+            await self.create_tables()
+            logger.info("✅ Подключение к БД успешно установлено")
+        except asyncpg.InvalidCatalogNameError:
+            logger.error("❌ База данных не существует. Создаю новую...")
+            raise
+        except asyncpg.CannotConnectNowError as e:
+            logger.error(f"❌ Не удалось подключиться к PostgreSQL: {e}")
+            raise
+        except Exception as e:
+            logger.error(f"❌ Ошибка подключения к БД: {type(e).__name__}: {e}")
+            raise
 
     async def create_tables(self):
         async with self.pool.acquire() as conn:
